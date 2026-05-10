@@ -1,0 +1,252 @@
+[
+    {
+        "class_id": "asure",
+        "display_name": "Aşure",
+        "calories_per_100g": 250,
+        "portion_size": "1 kase (yaklaşık 200g)",
+        "portion_calories": 500,
+        "diet_suitability": "Orta. Kuru meyveler ve bakliyat içerdiği için lif oranı yüksektir ancak şeker miktarı da fazladır.",
+        "health_tips": "Üzerine eklenen şeker miktarını azaltmak için tarçın ve kuru meyvelerin kendi tatlılığını kullanın.",
+        "category": "Sütlü Tatlı"
+    },
+    {
+        "class_id": "ayva_tatlisi",
+        "display_name": "Ayva Tatlısı",
+        "calories_per_100g": 280,
+        "portion_size": "1 porsiyon (yaklaşık 150g)",
+        "portion_calories": 420,
+        "diet_suitability": "Orta. Ayva lifli bir meyvedir ancak şerbeti nedeniyle şeker içeriği yüksektir.",
+        "health_tips": "Şerbet yerine bal veya pekmez kullanarak daha sağlıklı bir alternatif yaratabilirsiniz.",
+        "category": "Meyveli Tatlı"
+    },
+    {
+        "class_id": "baklava",
+        "display_name": "Baklava",
+        "calories_per_100g": 450,
+        "portion_size": "3 dilim (yaklaşık 120g)",
+        "portion_calories": 540,
+        "diet_suitability": "Düşük. Şeker ve yağ oranı çok yüksek olduğu için diyetlerde önerilmez.",
+        "health_tips": "Şerbeti şeker pancarı olanları tercih et ve yanında süt içerek kan şekerini dengelemeyi dene.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "gullac",
+        "display_name": "Güllaç",
+        "calories_per_100g": 200,
+        "portion_size": "1 porsiyon (yaklaşık 150g)",
+        "portion_calories": 300,
+        "diet_suitability": "Orta. Sütlü olduğu için protein içerir ancak şeker miktarı da fazladır.",
+        "health_tips": "Şeker yerine bal veya pekmez kullanarak daha sağlıklı bir alternatif yaratabilirsiniz.",
+        "category": "Sütlü Tatlı"
+    },
+    {
+        "class_id": "haytali",
+        "display_name": "Haytalı",
+        "calories_per_100g": 220,
+        "portion_size": "1 porsiyon (yaklaşık 200g)",
+        "portion_calories": 440,
+        "diet_suitability": "Orta. Nişasta bazlı olduğu için karbonhidrat oranı yüksektir ancak süt içeriği sayesinde protein de sağlar.",
+        "health_tips": "Şeker miktarını azaltıp üzerine kavrulmuş fındık ekleyerek daha dengeli bir tatlı elde edebilirsiniz.",
+        "category": "Sütlü Tatlı"
+    },
+    {
+        "class_id": "kabak_tatlisi",
+        "display_name": "Kabak Tatlısı",
+        "calories_per_100g": 180,
+        "portion_size": "1 porsiyon (yaklaşık 200g)",
+        "portion_calories": 360,
+        "diet_suitability": "Orta-Yüksek. Kabak düşük kalorili bir sebzedir ancak şerbet eklenmesiyle kalori artar.",
+        "health_tips": "Şeker yerine pekmez veya hurma kullanarak şeker miktarını azaltabilirsiniz. Tahin ile servis edin.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "kalburabasti",
+        "display_name": "Kalburabastı",
+        "calories_per_100g": 400,
+        "portion_size": "2 adet (yaklaşık 100g)",
+        "portion_calories": 400,
+        "diet_suitability": "Düşük. Yüksek şeker ve yağ içeriğine sahiptir.",
+        "health_tips": "Şerbetini hafif tutarak ve az porsiyonlarla tüketmeye özen gösterin.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "katmer",
+        "display_name": "Katmer",
+        "calories_per_100g": 420,
+        "portion_size": "1 adet (yaklaşık 150g)",
+        "portion_calories": 630,
+        "diet_suitability": "Düşük. Yağ ve şeker oranı çok yüksektir, özellikle kaymak ve fıstık ile hazırlandığında.",
+        "health_tips": "Kaymak yerine light süzme peynir kullanarak kaloriyi düşürebilirsiniz.",
+        "category": "Hamur Tatlısı"
+    },
+    {
+        "class_id": "kazandibi",
+        "display_name": "Kazandibi",
+        "calories_per_100g": 230,
+        "portion_size": "1 porsiyon (yaklaşık 150g)",
+        "portion_calories": 345,
+        "diet_suitability": "Orta. Sütlü bir tatlı olduğu için protein içerir ancak şeker ve nişasta miktarı yüksektir.",
+        "health_tips": "Şeker miktarını azaltarak ve tam yağlı süt yerine yarım yağlı süt kullanarak kaloriyi düşürebilirsiniz.",
+        "category": "Sütlü Tatlı"
+    },
+    {
+        "class_id": "kerebic",
+        "display_name": "Kerebiç",
+        "calories_per_100g": 380,
+        "portion_size": "3 adet (yaklaşık 100g)",
+        "portion_calories": 380,
+        "diet_suitability": "Düşük. İçindeki irmik ve fıstık ile yüksek kaloriye sahiptir.",
+        "health_tips": "Natef köpüğünü az kullanarak ve porsiyon kontrolü yaparak tüketin.",
+        "category": "Hamur Tatlısı"
+    },
+    {
+        "class_id": "kirecte_kabak_tatlisi",
+        "display_name": "Kireçte Kabak Tatlısı",
+        "calories_per_100g": 190,
+        "portion_size": "1 porsiyon (yaklaşık 200g)",
+        "portion_calories": 380,
+        "diet_suitability": "Orta. Kabak düşük kalorili olmasına rağmen şerbet eklenmesiyle kalori yükselir.",
+        "health_tips": "Şerbet miktarını azaltıp tahin ve ceviz ile servis ederek besin değerini artırabilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "kombe",
+        "display_name": "Kömbe",
+        "calories_per_100g": 370,
+        "portion_size": "2 adet (yaklaşık 120g)",
+        "portion_calories": 444,
+        "diet_suitability": "Düşük. Un, yağ ve şeker içeriği yüksektir.",
+        "health_tips": "Cevizli iç harcı tercih ederek sağlıklı yağ alımını artırabilirsiniz. Az porsiyonla tüketin.",
+        "category": "Hamur Tatlısı"
+    },
+    {
+        "class_id": "kunefe",
+        "display_name": "Künefe",
+        "calories_per_100g": 400,
+        "portion_size": "1 porsiyon (yaklaşık 150g)",
+        "portion_calories": 600,
+        "diet_suitability": "Düşük. Peynir ve şerbet kombinasyonu yüksek kalori ve yağ içerir.",
+        "health_tips": "Şerbet miktarını azaltarak ve az yağlı peynir tercih ederek kaloriyi düşürebilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "lokma",
+        "display_name": "Lokma",
+        "calories_per_100g": 350,
+        "portion_size": "5 adet (yaklaşık 100g)",
+        "portion_calories": 350,
+        "diet_suitability": "Düşük. Kızartma yöntemiyle hazırlandığı için yağ oranı çok yüksektir.",
+        "health_tips": "Fırında pişirme yöntemiyle hazırlayarak yağ oranını önemli ölçüde azaltabilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "musebbek",
+        "display_name": "Müsebbek",
+        "calories_per_100g": 360,
+        "portion_size": "3 adet (yaklaşık 100g)",
+        "portion_calories": 360,
+        "diet_suitability": "Düşük. Kızartılarak hazırlandığı ve şerbete batırıldığı için yağ ve şeker oranı yüksektir.",
+        "health_tips": "Şerbet miktarını azaltarak ve fırında pişirerek daha sağlıklı hale getirebilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "nevzine_tatlisi",
+        "display_name": "Nevzine Tatlısı",
+        "calories_per_100g": 340,
+        "portion_size": "1 dilim (yaklaşık 120g)",
+        "portion_calories": 408,
+        "diet_suitability": "Düşük-Orta. Ceviz ve un bazlı olduğu için kalori yüksektir ancak ceviz sağlıklı yağ sağlar.",
+        "health_tips": "Şeker miktarını azaltıp ceviz oranını artırarak daha besleyici hale getirebilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "peynir_helvasi",
+        "display_name": "Peynir Helvası",
+        "calories_per_100g": 320,
+        "portion_size": "1 porsiyon (yaklaşık 120g)",
+        "portion_calories": 384,
+        "diet_suitability": "Orta. Peynir protein sağlar ancak şeker ve yağ eklendiğinde kalori artar.",
+        "health_tips": "Az yağlı taze peynir kullanarak ve şeker miktarını azaltarak daha sağlıklı yapabilirsiniz.",
+        "category": "Hamur Tatlısı"
+    },
+    {
+        "class_id": "revani",
+        "display_name": "Revani",
+        "calories_per_100g": 330,
+        "portion_size": "1 dilim (yaklaşık 100g)",
+        "portion_calories": 330,
+        "diet_suitability": "Düşük. İrmik ve şerbet bazlı olduğu için şeker ve karbonhidrat oranı yüksektir.",
+        "health_tips": "Şerbet miktarını azaltarak ve limonlu şerbet kullanarak ağırlığını hafifletebilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "sambali",
+        "display_name": "Şambali",
+        "calories_per_100g": 350,
+        "portion_size": "1 dilim (yaklaşık 100g)",
+        "portion_calories": 350,
+        "diet_suitability": "Düşük. İrmik, şeker ve yağ içeriği yüksektir.",
+        "health_tips": "Yoğurt ekleyerek yumuşaklığını artırabilir, şerbet miktarını azaltarak kaloriyi düşürebilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "sekerpare",
+        "display_name": "Şekerpare",
+        "calories_per_100g": 380,
+        "portion_size": "2 adet (yaklaşık 100g)",
+        "portion_calories": 380,
+        "diet_suitability": "Düşük. Yüksek şeker ve yağ içeriğine sahiptir.",
+        "health_tips": "Porsiyon kontrolü yapın ve şerbetin fazlasını süzün. Yanında şekersiz çay ile tüketin.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "soguk_baklava",
+        "display_name": "Soğuk Baklava",
+        "calories_per_100g": 430,
+        "portion_size": "2 dilim (yaklaşık 100g)",
+        "portion_calories": 430,
+        "diet_suitability": "Düşük. Klasik baklava gibi yüksek şeker ve yağ içerir, süt eklenmesiyle kalori daha da artar.",
+        "health_tips": "Küçük porsiyonlar halinde tüketin ve süt yerine hafif süt tercih edin.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "tas_kadayif",
+        "display_name": "Taş Kadayıf",
+        "calories_per_100g": 370,
+        "portion_size": "2 adet (yaklaşık 120g)",
+        "portion_calories": 444,
+        "diet_suitability": "Düşük. Şerbet ve yağda pişirme ile kalori çok yüksektir.",
+        "health_tips": "Kaymak yerine dondurma ile servis ederek yağ oranını biraz azaltabilirsiniz.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "tavuk_gogsu",
+        "display_name": "Tavuk Göğsü",
+        "calories_per_100g": 210,
+        "portion_size": "1 porsiyon (yaklaşık 150g)",
+        "portion_calories": 315,
+        "diet_suitability": "Orta-Yüksek. Sütlü tatlılar arasında protein içeriği en yüksek olanıdır.",
+        "health_tips": "Şeker miktarını azaltarak ve yarım yağlı süt kullanarak daha sağlıklı hale getirebilirsiniz.",
+        "category": "Sütlü Tatlı"
+    },
+    {
+        "class_id": "tulumba",
+        "display_name": "Tulumba",
+        "calories_per_100g": 370,
+        "portion_size": "5 adet (yaklaşık 100g)",
+        "portion_calories": 370,
+        "diet_suitability": "Düşük. Kızartılarak hazırlandığı ve şerbete batırıldığı için yağ ve şeker oranı çok yüksektir.",
+        "health_tips": "Fırında pişirme alternatifini deneyin ve şerbet miktarını azaltarak kaloriyi düşürün.",
+        "category": "Şerbetli Tatlı"
+    },
+    {
+        "class_id": "un_helvasi",
+        "display_name": "Un Helvası",
+        "calories_per_100g": 390,
+        "portion_size": "1 porsiyon (yaklaşık 120g)",
+        "portion_calories": 468,
+        "diet_suitability": "Düşük. Tereyağı ve şeker ile hazırlandığı için yağ ve kalori oranı çok yüksektir.",
+        "health_tips": "Süt ile birlikte tüketin ve porsiyon kontrolü yapın. Fıstık ekleyerek protein değerini artırabilirsiniz.",
+        "category": "Hamur Tatlısı"
+    }
+]

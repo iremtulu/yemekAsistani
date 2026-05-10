@@ -1,0 +1,252 @@
+[
+    {
+        "dish_id": "mercimek_corbasi",
+        "title": "Süzme Mercimek Çorbası",
+        "prep_time": "15 dakika",
+        "cook_time": "30 dakika",
+        "servings": 4,
+        "difficulty": "Kolay",
+        "ingredients": [
+            "1.5 su bardağı kırmızı mercimek",
+            "1 adet kuru soğan",
+            "1 adet küçük patates",
+            "1 adet havuç",
+            "1 yemek kaşığı tereyağı (veya 2 YK zeytinyağı)",
+            "Tuz, karabiber, kimyon",
+            "1 litre sıcak su (veya et suyu)"
+        ],
+        "steps": [
+            "Soğan, patates ve havucu iri küpler halinde doğrayın.",
+            "Tencerede yağı eritip sebzeleri 5 dakika kavurun.",
+            "Yıkanmış mercimeği, baharatları ve suyu ekleyip kaynamaya bırakın.",
+            "Sebzeler iyice yumuşadığında (yaklaşık 25-30 dk) ocaktan alın.",
+            "Blender ile pürüzsüz olana kadar ezin.",
+            "Üzerine yağda yakılmış pul biber gezdirerek servis yapın."
+        ]
+    },
+    {
+        "dish_id": "ezogelin_corbasi",
+        "title": "Geleneksel Ezogelin Çorbası",
+        "prep_time": "15 dakika",
+        "cook_time": "35 dakika",
+        "servings": 5,
+        "difficulty": "Kolay",
+        "ingredients": [
+            "1 su bardağı kırmızı mercimek",
+            "1 kahve fincanı ince bulgur",
+            "1 kahve fincanı pirinç",
+            "1 yemek kaşığı domates salçası",
+            "1 tatlı kaşığı nane",
+            "1 soğan",
+            "Sıvı yağ ve tereyağı",
+            "Tuz, pul biber",
+            "7-8 bardak su"
+        ],
+        "steps": [
+            "Soğanı ince ince yemeklik doğrayın ve yağda pembeleşene kadar kavurun.",
+            "Salçayı ve naneyi ekleyip kokusu çıkana kadar 1-2 dakika daha kavurun.",
+            "Yıkanmış mercimek, bulgur ve pirinci ilave edin.",
+            "Sıcak suyunu ekleyip tencerenin kapağını kapatın ve kısık ateşte pişmeye bırakın.",
+            "Tüm bakliyatlar iyice yumuşayıp çorba kıvam alana kadar pişirin (gerekirse su ekleyin)."
+        ]
+    },
+    {
+        "dish_id": "iskender_kebap",
+        "title": "Ev Yapımı İskender Kebap",
+        "prep_time": "2 saat (et dondurma)",
+        "cook_time": "20 dakika",
+        "servings": 2,
+        "difficulty": "Orta",
+        "ingredients": [
+            "400g dana antrikot (dondurulmuş)",
+            "2 adet tırnak pide",
+            "4 yemek kaşığı tereyağı",
+            "1 kase yoğurt",
+            "Domates Sosu İçin: 1 YK salça, 2 domates rendesi, 1 YK tereyağı",
+            "1 adet domates, 2 adet sivri biber (süsleme için)"
+        ],
+        "steps": [
+            "Eti buzlukta dondurun, tamamen donmadan çıkarıp zar gibi ince dilimler kesin.",
+            "Domates sosu için salçayı ve domatesi yağda kavurup az su ekleyerek kaynatın.",
+            "Pideleri küp küp doğrayarak fırında veya tavada hafif kıtırlaştırın.",
+            "Kesilen etleri az yağlı kızgın tavada hızlıca arkalı önlü mühürleyip pişirin.",
+            "Sunum tabağının altına pideleri dizin, üzerine sıcak domates sosunu gezdirin.",
+            "Pidelerin üzerine pişen etleri yerleştirin.",
+            "Kızgın tereyağını en üste dökün. Yanında yoğurt ve közlenmiş biber/domates ile servis yapın."
+        ]
+    },
+    {
+        "dish_id": "adana_kebap",
+        "title": "Gerçek Adana Kebap",
+        "prep_time": "30 dakika",
+        "cook_time": "15 dakika",
+        "servings": 4,
+        "difficulty": "Zor",
+        "ingredients": [
+            "800g zırh kıyması (dana+kuzu karışık)",
+            "200g kuzu kuyruk yağı",
+            "2 adet kapya biber",
+            "Tuz, pul biber (acı)",
+            "Şiş (yassı kebap şişi)"
+        ],
+        "steps": [
+            "Kapya biberi çok ince doğrayıp (zırhtan geçirerek) suyunu iyice sıkın.",
+            "Kıyma, kuyruk yağı, sıkılmış biber, tuz ve pul biberi geniş bir kapta iyice yoğurun.",
+            "Harç macun kıvamına gelip et tellendiğinde buzdolabında 2 saat dinlendirin.",
+            "Elinizi hafif ıslatarak portakal büyüklüğünde parçalar koparın ve şişe yassı şekilde dizin.",
+            "Mangalda (ya da fırının ızgara ayarında) sık sık çevirerek pişirin."
+        ]
+    },
+    {
+        "dish_id": "karniyarik",
+        "title": "Fırında Karnıyarık",
+        "prep_time": "20 dakika",
+        "cook_time": "40 dakika",
+        "servings": 4,
+        "difficulty": "Orta",
+        "ingredients": [
+            "4 adet orta boy patlıcan",
+            "250g yarım yağlı kıyma",
+            "1 adet büyük soğan",
+            "2 diş sarımsak",
+            "2 adet yeşil biber, 2 adet domates",
+            "1 YK domates salçası",
+            "Maydanoz, tuz, karabiber",
+            "Sıvı yağ"
+        ],
+        "steps": [
+            "Patlıcanları alacalı soyup tuzlu suda bekletin. Kuruladıktan sonra sıvı yağda (veya fırında) yumuşayana kadar kızartın.",
+            "İç harcı için soğanı, biberi ve sarımsağı kavurun, kıymayı ekleyin.",
+            "Kıyma suyunu salıp çekince doğranmış domatesi, baharatları ve ince kıyılmış maydanozu katın.",
+            "Kızaran patlıcanları fırın kabına alıp ortalarını kayık gibi açın.",
+            "Hazırladığınız kıymalı harcı patlıcanların içine doldurun.",
+            "1 bardak sıcak suyla ezilmiş salçayı tepsinin tabanına dökün.",
+            "Patlıcanların üzerine biber ve domates dilimi koyarak 200 derece fırında 25 dk pişirin."
+        ]
+    },
+    {
+        "dish_id": "imam_bayildi",
+        "title": "Zeytinyağlı İmam Bayıldı",
+        "prep_time": "25 dakika",
+        "cook_time": "45 dakika",
+        "servings": 4,
+        "difficulty": "Orta",
+        "ingredients": [
+            "4 adet kemer patlıcan",
+            "3 adet piyazlık doğranmış soğan",
+            "5 diş sarımsak",
+            "3 adet domates (kabuğu soyulmuş, küp doğranmış)",
+            "3 adet sivri biber",
+            "1 tatlı kaşığı toz şeker, tuz",
+            "Yarım ÇB zeytinyağı"
+        ],
+        "steps": [
+            "Patlıcanları alacalı soyun, zeytinyağında arkalı önlü hafifçe kızartarak fırın tepsisine dizin.",
+            "Ayrı bir tavada zeytinyağı ile soğan ve sarımsakları kavurun.",
+            "Biberi ve ardından domatesleri ekleyin. Şeker ve tuzunu atıp domatesler suyunu salana dek soteleyin.",
+            "Patlıcanların orta kısımlarını bıçakla çizip açın ve hazırladığınız bol soğanlı harcı içlerine doldurun.",
+            "Tepsiye çok az su ekleyip kapağını kapatarak kısık ateşte patlıcanlar iyice eriyene kadar pişirin.",
+            "Oda sıcaklığında soğuttuktan sonra servis yapın."
+        ]
+    },
+    {
+        "dish_id": "yaprak_sarma",
+        "title": "Zeytinyağlı Yaprak Sarma",
+        "prep_time": "1 saat",
+        "cook_time": "40 dakika",
+        "servings": 6,
+        "difficulty": "Zor",
+        "ingredients": [
+            "300g asma yaprağı (salamura ise sıcak suda bekletilmiş)",
+            "1.5 su bardağı pirinç",
+            "4 adet kuru soğan",
+            "Yarım SD sızma zeytinyağı",
+            "1.5 YK kuş üzümü, 1 YK dolmalık fıstık",
+            "1 tatlı kaşığı nane, 1 çay kaşığı tarçın ve yenibahar",
+            "1 YK toz şeker, tuz",
+            "Yarım limonun suyu"
+        ],
+        "steps": [
+            "Zeytinyağında fıstıkları hafif pembeleştirip, çok ince doğranmış soğanları ekleyin ve kavurun.",
+            "Yıkanmış pirinçleri ekleyip şeffaflaşana kadar kavurmaya devam edin.",
+            "Kuş üzümü, baharatlar, şeker ve tuzu ekleyin.",
+            "1 bardak sıcak su ilave edip pirinçler suyu çekene kadar demlendirin (yarı pişmiş olacak).",
+            "Yaprakların içine 1 tatlı kaşığı harç koyup ince ince (kalem gibi) sarın.",
+            "Tencerenin dibine birkaç boş yaprak dizin ve sarmaları sıkıca sıralayın.",
+            "Üzerine zeytinyağı ve limon dilimleri koyup porselen bir tabak kapatın.",
+            "Sıcak suyunu ekleyip kısık ateşte yaklaşık 40 dk pişirin."
+        ]
+    },
+    {
+        "dish_id": "kuru_fasulye",
+        "title": "Lokanta Usulü Etli Kuru Fasulye",
+        "prep_time": "12 saat (ıslatma)",
+        "cook_time": "60 dakika",
+        "servings": 5,
+        "difficulty": "Kolay",
+        "ingredients": [
+            "2 su bardağı kuru fasulye (1 gece önceden suda bekletilmiş)",
+            "300g dana kuşbaşı et",
+            "1 adet büyük soğan",
+            "1 YK domates salçası, 1 YK tatlı biber salçası",
+            "2 YK tereyağı",
+            "Tuz, toz kırmızı biber"
+        ],
+        "steps": [
+            "Geceden ıslatılmış fasulyeleri suyunu süzüp yarı yumuşayana kadar haşlayın (köpüğünü alın).",
+            "Başka bir tencerede (tercihen toprak güveç veya düdüklü) eti kendi suyunu salıp çekene kadar kavurun.",
+            "Tereyağı ve yemeklik doğranmış soğanı ekleyip soğanlar pembeleşene kadar kavurun.",
+            "Salçaları katıp kokusu çıkana kadar çevirin.",
+            "Haşlanmış fasulyeleri ilave edin, tuz ve kırmızı toz biber ekleyerek karıştırın.",
+            "Üzerini 2-3 parmak geçecek kadar kaynar su ekleyip, kısık ateşte helmelenene kadar (kıvam alana kadar) pişirin."
+        ]
+    },
+    {
+        "dish_id": "pirinc_pilavi",
+        "title": "Tane Tane Pirinç Pilavı",
+        "prep_time": "20 dakika",
+        "cook_time": "15 dakika",
+        "servings": 4,
+        "difficulty": "Orta",
+        "ingredients": [
+            "2 su bardağı baldo pirinç (sıcak tuzlu suda 20 dk bekletilmiş)",
+            "2 YK arpa şehriye",
+            "2 YK tereyağı, 2 YK sıvı yağ",
+            "3 su bardağı sıcak su (veya sıcak tavuk suyu)",
+            "Tuz, 1 çay kaşığı şeker, birkaç damla limon suyu"
+        ],
+        "steps": [
+            "Pirinci suda nişastası gidene dek (su berraklaşana kadar) 3-4 kez yıkayıp süzün.",
+            "Tencerede sıvı yağı ve tereyağını eritip şehriyeleri altın rengi olana kadar kavurun.",
+            "Süzülmüş pirinci ekleyip taneler şeffaflaşıp tencereye yapışmaya başlayana kadar (4-5 dk) kavurun.",
+            "Sıcak suyunu, tuzunu, şekeri ve limonu ekleyin (şeker parlaklık verir, limon beyaz kalmasını sağlar).",
+            "Su kaynayınca altını en kısık konuma getirin ve kapağı kapatarak suyunu çekene kadar pişirin.",
+            "Ocaktan alınca üzerine kağıt havlu kapatıp 15 dakika demlendirin."
+        ]
+    },
+    {
+        "dish_id": "mucver",
+        "title": "Fırında Sağlıklı Kabak Mücver",
+        "prep_time": "15 dakika",
+        "cook_time": "25 dakika",
+        "servings": 4,
+        "difficulty": "Kolay",
+        "ingredients": [
+            "3 adet orta boy kabak",
+            "2 adet yumurta",
+            "4 yemek kaşığı un (tam buğday tercih edilebilir)",
+            "Yarım demet dereotu, 3 dal taze soğan",
+            "100g beyaz peynir veya lor",
+            "Tuz, karabiber, pul biber",
+            "2 YK zeytinyağı"
+        ],
+        "steps": [
+            "Kabakları rendeleyip suyunu iki elinizle VEYA bir tülbent yardımıyla çok iyi sıkın (aksi halde içi hamur kalır).",
+            "Derin bir kaba suyu sıkılmış kabakları, yumurtaları, ince kıyılmış yeşillikleri ve ezilmiş peyniri alın.",
+            "Baharatları, zeytinyağını ve unu ekleyip bir kaşıkla iyice harmanlayın.",
+            "Fırın tepsisine yağlı kağıt serin ve karışımdan kaşıkla döküp yuvarlak yassı şekiller verin.",
+            "Önceden ısıtılmış 200 derece fırında üzerleri kızarana dek pişirin.",
+            "Sarımsaklı süzme yoğurt ile servis yapın."
+        ]
+    }
+]
