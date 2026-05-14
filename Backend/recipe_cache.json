@@ -210,6 +210,88 @@
       "Tulumba tatlısı hazır. Afiyet olsun!"
     ],
     "tips": "",
-    "fetched_at": 1777818339.4306831
+    "fetched_at": 1778751397.75411
+  },
+  "asure": {
+    "dish_id": "asure",
+    "title": "Aşure",
+    "source_url": "https://yemek.com/tarif/asure/",
+    "prep_time": "45 dakika",
+    "cook_time": "2 saat",
+    "servings": "15",
+    "calories": "484 kalori",
+    "difficulty": "",
+    "ingredients": [
+      "250 gram aşurelik buğday",
+      "100 gram pirinç",
+      "1 su bardağı kuru fasulye",
+      "1 su bardağı nohut",
+      "4,5 litre sıcak su",
+      "1 adet portakal kabuğu",
+      "1 adet limon kabuğu",
+      "2 adet orta boy elma",
+      "4 yemek kaşığı kuru üzüm",
+      "1/2 su bardağı çiğ badem",
+      "2 yemek kaşığı kuş üzümü",
+      "1 avuç fındık",
+      "1 avuç ceviz",
+      "10 adet kuru kayısı",
+      "900 gram toz şeker",
+      "10 adet karanfil",
+      "1 su bardağı su",
+      "1 adet nar",
+      "1/2 su bardağı toz Antep fıstığı",
+      "1/2 su bardağı file Antep fıstığı",
+      "5 adet kuru incir",
+      "2 yemek kaşığı tarçın",
+      "1 yemek kaşığı susam",
+      "1/2 su bardağı çiğ badem",
+      "1/2 su bardağı fındık"
+    ],
+    "steps": [
+      "Aşure yapımı için ilk önce bol suyla iyice ovalayarak yıkadığınız 250 gram aşurelik buğdayı derin ve geniş bir tencereye aktarın.",
+      "Üzerine 1 litre sıcak su ekleyin ve kapağını yarım kapatıp kısık ateşte yarım saat pişmeye bırakın.",
+      "Suyunu çeken buğdayın üzerine tekrar 1 litre su ekleyin ve 1 saat daha kısık ateşte buğdayı pişirmeye devam edin.",
+      "1 saat sonunda 100 gram pirinç, 1'er adet portakal ve limon kabuğu ile birlikte 1,5 litre su daha ekleyin ve ocağın altını kapatıp 3 saat oda sıcaklığında dinlenmeye bırakın.",
+      "3 saat oda sıcaklığında dinlenmiş olan karışıma 1 litre sıcak su ilave edin ve hemen ardından 2 adet soyulmuş küp doğranmış elma ve 4 yemek kaşığı kuru üzümü ekleyip güzelce karıştırın.",
+      "1 su bardağı haşlanmış nohut ve 1 su bardağı haşlanmış kuru fasulyeyi de karışıma ekleyin ve koyduğunuz malzemelerden sonra ara ara tahta kaşık ile karıştırmaya özen gösterin.",
+      "Yarım su bardağı çiğ badem, 2 yemek kaşığı kuş üzümü, 1'er avuç fındık, ceviz ve 10 adet doğranmış kuru kayısıyı tencereye art arda ekleyin ve karıştırın.",
+      "900 gram toz şekeri ve bir cezvede 10 adet karanfil ile kaynattığınız 1 su bardağı suyu da tencereye ekledikten sonra kısık ateşte sürekli olarak karıştırarak yarım saat kadar pişirin. Dilerseniz şeker miktarını damak zevkinize göre azaltabilirsiniz. Ocağın altını kapatıp, aşureyi yaklaşık 2 saat ılımaya bırakın. Tabii bu iki saat içinde aşurenizi ara ara karıştırmayı ihmal etmeyin. Aşurenin kıvamı başta sulu olacaktır, bu konuda endişelenmeyin, zaman geçtikçe koyulaşacak ve tam kıvamında olacaktır.",
+      "Aşure ılındıktan sonra servis kaselerine kepçe yardımıyla aktarın.",
+      "Kaselere bölüştürdüğünüz aşureleri Antep fıstığı, nar, susam, çiğ badem kuru incir gibi dilediğiniz yemiş ve meyvelerle süsleyip, üzerine tarçın serpiştirebilirsiniz. El emeği göz nuru aşurenizi çevrenizdekiler ve sevdiklerinizle paylaşmayı sakın ihmal etmeyin. Afiyet olsun!"
+    ],
+    "tips": "",
+    "fetched_at": 1778587465.151024
+  },
+  "tavuk_suyu_corbasi": {
+    "dish_id": "tavuk_suyu_corbasi",
+    "title": "Tavuk Suyu Çorbası",
+    "source_url": "https://yemek.com/tarif/tavuk-suyu-corbasi/",
+    "prep_time": "50 dakika",
+    "cook_time": "50 dakika",
+    "servings": "6",
+    "calories": "161 kalori",
+    "difficulty": "",
+    "ingredients": [
+      "1 adet tavuk göğsü",
+      "1 adet tavuk budu",
+      "1 adet kuru soğan",
+      "1 tatlı kaşığı tuz",
+      "6 su bardağı su",
+      "1 yemek kaşığı tereyağı",
+      "1 yemek kaşığı un",
+      "1 çay bardağı tel şehriye",
+      "1/2 çay kaşığı karabiber"
+    ],
+    "steps": [
+      "Tavuk suyu çorbası tarifi için 1 adet tavuk göğsünü, 1 adet tavuk budunu, iri doğranmış 1 adet kuru soğan ve 1 tatlı kaşığı tuz ile birlikte tencereye aktarın. Üzerine 6 su bardağı suyu da ekleyin ve orta ateşte kaynatın.",
+      "Pişen tavuk etlerini servis tabağına alın ve soğuduktan sonra kemiklerini ayıklayıp tavuk etlerini didikleyin.",
+      "Çorbayı pişireceğiniz tencerede 1 yemek kaşığı tereyağını eritin. 1 yemek kaşığı unu kokusu çıkıp, renk alana kadar kavurun.",
+      "Üzerine tavukları haşladığınız ve soğanları ayırdığınız tavuk suyunu, yavaş yavaş ve sürekli olarak karıştırarak ekleyip, kapağını kapatıp kaynamaya bırakın.",
+      "Kaynadıktan sonra 1 çay bardağı tel şehriye, haşlayıp didiklediğiniz tavuk eti ve 1 çay kaşığı karabiberi de ekleyin.",
+      "Tavuk suyu çorbasını bu şekilde 10 dakika kadar kaynatıp, sıcak olarak servis edin. Afiyet olsun."
+    ],
+    "tips": "",
+    "fetched_at": 1778755751.4978611
   }
 }

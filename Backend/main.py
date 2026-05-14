@@ -1,3 +1,4 @@
+import asyncio
 from typing import Optional
 from fastapi import FastAPI, Query, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +20,7 @@ from google import genai
 
 from recipe_scraper import get_recipe, search_recipe, get_recipe_as_text
 from chatbot import ChatBot
+from demo_config import DEMO_MODE
 
 gemini_client = None
 _gemini_api_key = os.getenv("GEMINI_API_KEY", "")
@@ -30,6 +32,66 @@ if _gemini_api_key and _gemini_api_key != "YOUR_API_KEY_HERE":
         print(f"[!] Gemini baglanti hatasi: {e}")
 else:
     print("[!] GEMINI_API_KEY ayarlanmamis. Backend/.env dosyasini kontrol edin.")
+
+# Not: "gemini-3.1-flash" API'de yok (404). Flash: gemini-3-flash-preview; 3.1 hafif: gemini-3.1-flash-lite(-preview).
+_GEMINI_COMPARE_MODELS = [
+    m.strip()
+    for m in os.getenv(
+        "GEMINI_COMPARE_MODELS",
+        "gemini-3-flash-preview,gemini-3.1-flash-lite,gemini-3.1-flash-lite-preview,"
+        "gemini-2.5-flash-lite,gemini-2.5-flash",
+    ).split(",")
+    if m.strip()
+]
+
+
+def _gemini_compare_reply(user_message: str, rag_structured: str) -> tuple[Optional[str], str, str]:
+    """
+    RAG ozet satiri + kullanici sorusu ile Gemini yaniti uretir.
+    Donus: (metin veya None, kullanilan_model veya '', hata_metni; basarida hata '').
+    """
+    if not gemini_client:
+        return None, "", "GEMINI_API_KEY ayarlanmamis veya istemci olusturulamadi."
+
+    ctx = rag_structured.strip() if rag_structured else ""
+    prompt = (
+        "Sen Turk mutfagi ve saglikli beslenme konusunda yardimci bir asistansin.\n"
+        "Asagidaki VERI satiri vektorel arama (RAG) ile secilen tek yemegin ozet besin bilgisidir. "
+        "VERI bos veya '(yok)' ise yine de soruyu Turkce cevapla; bu durumda kesin rakam uydurma, "
+        "genel ve ihtiyatli oneriler ver.\n\n"
+        f"VERI:\n{ctx if ctx else '(yok)'}\n\n"
+        f"KULLANICI SORUSU:\n{user_message.strip()}\n\n"
+        "Turkce, madde imi veya kisa paragraflarla, net ve maksimum 12 cumle ile yanitla."
+    )
+
+    last_err = ""
+    for model_name in _GEMINI_COMPARE_MODELS:
+        try:
+            response = gemini_client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+            )
+            text = (response.text or "").strip()
+            if not text:
+                last_err = f"{model_name}: bos yanit"
+                continue
+            return text, model_name, ""
+        except Exception as e:
+            last_err = f"{model_name}: {e}"
+            err_s = str(e).lower()
+            if "429" in err_s or "resource_exhausted" in err_s:
+                continue
+            # Bilinmeyen / kapali model: siradakini dene
+            if (
+                "404" in err_s
+                or "not found" in err_s
+                or "not_found" in err_s
+                or "invalid model" in err_s
+                or "unsupported" in err_s
+            ):
+                continue
+            return None, "", last_err
+    return None, "", last_err or "Uygun Gemini modeli bulunamadi."
 
 app = FastAPI(title="Türk Mutfağı Asistanı API")
 
@@ -135,6 +197,7 @@ print("[OK] Chatbot hazir!")
 
 class ChatRequest(BaseModel):
     message: str
+    compare_with_gemini: bool = True
 
 
 class ChatResponse(BaseModel):
@@ -146,6 +209,9 @@ class ChatResponse(BaseModel):
     output_tokens: int = 0
     rag_docs: int = 0
     status: str = "success"
+    gemini_reply: Optional[str] = None
+    gemini_model_used: Optional[str] = None
+    gemini_error: Optional[str] = None
 
 
 @app.post("/chat", response_model=ChatResponse)
@@ -153,6 +219,23 @@ async def chat(req: ChatRequest):
     """Sağlıklı beslenme chatbot'u. Kullanıcının sorusuna cevap verir."""
     pq = chatbot.router.parse(req.message)
     result = chatbot.chat(req.message)
+
+    gemini_reply: Optional[str] = None
+    gemini_model_used: Optional[str] = None
+    gemini_error: Optional[str] = None
+
+    if req.compare_with_gemini:
+        if not gemini_client:
+            gemini_error = "GEMINI_API_KEY ayarlanmamis veya istemci olusturulamadi."
+        else:
+            rag_ctx, _ = chatbot.get_rag_structured_line(req.message)
+            gr, gm, gerr = await asyncio.to_thread(_gemini_compare_reply, req.message, rag_ctx)
+            if gr:
+                gemini_reply = gr
+                gemini_model_used = gm or None
+            else:
+                gemini_error = gerr or "Gemini yanit uretemedi."
+
     return ChatResponse(
         reply=result["reply"],
         intent=pq.intent,
@@ -161,6 +244,9 @@ async def chat(req: ChatRequest):
         input_tokens=result["input_tokens"],
         output_tokens=result["output_tokens"],
         rag_docs=result["rag_docs"],
+        gemini_reply=gemini_reply,
+        gemini_model_used=gemini_model_used,
+        gemini_error=gemini_error,
     )
 
 
@@ -540,6 +626,7 @@ async def estimate_calories(req: EstimateCaloriesRequest):
 def home():
     return {
         "status": "Online",
+        "demo_mode": DEMO_MODE,
         "model_ready": model is not None,
         "chatbot_ready": chatbot is not None,
         "rag_ready": chatbot.rag is not None if chatbot else False,
@@ -549,3 +636,12 @@ def home():
             "/diet-plan", "/estimate-calories",
         ],
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    host = os.getenv("BACKEND_HOST", "0.0.0.0")
+    port = int(os.getenv("BACKEND_PORT", "8000"))
+    reload = os.getenv("BACKEND_RELOAD", "1").strip().lower() in {"1", "true", "yes", "on"}
+    uvicorn.run("main:app", host=host, port=port, reload=reload)

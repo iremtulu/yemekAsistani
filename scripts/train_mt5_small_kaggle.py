@@ -47,7 +47,7 @@ def main() -> None:
     ap.add_argument("--model_name", default="google/mt5-base", help="Base model (mt5-base for 580M params)")
     ap.add_argument("--output_dir", default=Path("./mt5_turk_mutfagi_out"), type=Path, help="Where to save checkpoints/model")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--max_source_len", type=int, default=128)
+    ap.add_argument("--max_source_len", type=int, default=256)
     ap.add_argument("--max_target_len", type=int, default=256)
     ap.add_argument("--test_size", type=float, default=0.05)
     ap.add_argument("--learning_rate", type=float, default=1e-4)

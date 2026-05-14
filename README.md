@@ -1,50 +1,112 @@
-# Welcome to your Expo app 👋
+# Tatlı Asistanı (TatliAsistani)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Türk mutfağı odaklı bir **Expo (React Native)** mobil uygulaması ve **FastAPI** ile yazılmış backend API’sinden oluşur. Tatlı görüntü sınıflandırma, tarif arama, sohbet asistanı (RAG + MT5), kişiye özel diyet planı ve günlük beslenme takibi gibi özellikleri bir araya getirir.
 
-## Get started
+## Özellikler
 
-1. Install dependencies
+- **Asistan:** Backend `/chat` uç noktası üzerinden beslenme ve mutfak sorularına yanıt; RAG (ChromaDB) ve yerel MT5 modeli ile zenginleştirilmiş cevaplar.
+- **Takip:** Kalori / günlük kayıt akışı (uygulama içi depolama ve API ile uyumlu).
+- **Diyet:** Kişisel parametrelere göre 7 günlük öğün planı (Gemini API ile üretilir).
+- **Profil:** Kullanıcı tercihleri ve profil verileri.
+- **Görüntü ile tatlı tanıma:** Backend’de eğitilmiş MobileNet tabanlı Keras modeli (`.h5` / `.keras`); mobil tarafta TFLite desteği için `assets/tatli_modeli.tflite`.
+- **Tarifler:** İnternetten çekilen ve önbelleğe alınan Türk yemekleri tarifleri; `/tarif`, `/tarif/ara`, `/dishes` uç noktaları.
 
-   ```bash
-   npm install
-   ```
+## Teknolojiler
 
-2. Start the app
+| Katman | Teknoloji |
+|--------|-----------|
+| Mobil | Expo 54, Expo Router, React 19, TypeScript |
+| Backend | FastAPI, Uvicorn |
+| ML / LLM | TensorFlow/Keras, Transformers, MT5 (yerel), Sentence Transformers, ChromaDB |
+| Üretken AI | Google Gemini (`google-genai`, diyet planı ve isteğe bağlı akışlar) |
 
-   ```bash
-   npx expo start
-   ```
+## Gereksinimler
 
-In the output, you'll find options to open the app in a
+- **Node.js** 20+ (LTS önerilir) ve npm  
+- **Python** 3.10+  
+- **Git**  
+- Fiziksel cihazda test için bilgisayarınızın **yerel ağ IP’si** (Android/iOS emülatör veya telefon `/predict` ve diğer API’lere erişir)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Kurulum — mobil uygulama
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Geliştirme sunucusu:
 
-## Learn more
+```bash
+npm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Ardından Expo Go veya geliştirme build ile projeyi açın (`npm run android` / `npm run ios`).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### API adresi
 
-## Join the community
+Mobil uygulama backend’e `constants/api.ts` içindeki `API_BASE_URL` ile bağlanır. **Kendi makinenizin LAN IP’sini** yazın; örnek:
 
-Join our community of developers creating universal apps.
+```ts
+const LOCAL_IP = '192.168.1.50'; // kendi IP'niz
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Android cihaz veya emülatör için `localhost` çoğu zaman çalışmaz; gerçek IP kullanın.
+
+## Kurulum — backend
+
+```bash
+cd Backend
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+# source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### Ortam değişkenleri
+
+`Backend` klasöründe `.env` oluşturun:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+Anahtar yoksa backend açılır; Gemini ile üretilen özellikler (ör. kişisel diyet planı) sınırlı veya devre dışı kalabilir. Detaylar için `Backend/main.py` içindeki yükleme mesajlarına bakın.
+
+### Çalıştırma
+
+`Backend` dizininde model dosyalarının bulunduğundan emin olun (`final_tatli_uzmani_v1.h5` veya `.keras` gibi — projede bu isimler kullanılıyor). Sonra:
+
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Swagger arayüzü: `http://localhost:8000/docs`
+
+### MT5 sohbet modeli (opsiyonel)
+
+Repo boyutunu sınırlamak için **`Backend/mt5_model/`** klasörü `.gitignore` ile dışarıda bırakılmış olabilir. Sohbet asistanının tam MT5 yükünü kullanması için:
+
+- `Backend/mt5_model/` altına eğitilmiş model dosyalarını (ör. `config.json`, `tokenizer.json`, `model.safetensors`, vb.) kendi ortamınızda yerleştirin, **veya**
+- `scripts/` altındaki eğitim script’leri ve `KAGGLE_MT5_EGITIM_REHBERI.md` ile modeli yeniden üretin.
+
+`ChatBot` yapılandırması için `Backend/chatbot.py` dosyasına bakın.
+
+## Önemli dosyalar
+
+- `app/(tabs)/` — sekme ekranları: Asistan, Takip, Diyet, Profil  
+- `Backend/main.py` — tüm REST uç noktaları  
+- `Backend/recipe_scraper.py` — tarif çekme ve önbellek  
+- `Backend/chatbot.py` — sohbet ve RAG mantığı  
+- `turk_yemekleri.json`, `tarifler.json`, `tatli_bilgiler.json` — yemek ve içerik verileri
+
+## Lisans ve katkı
+
+Bu depo kişisel / eğitim amaçlı kullanım için oluşturulmuştur. Katkı veya lisans için depo sahibi ile iletişime geçin.
+
+---
+
+**Not:** Üretilen diyet ve beslenme önerileri tıbbi teşhis veya tedavi yerine geçmez; sağlık kararları için uzman görüşü alın.

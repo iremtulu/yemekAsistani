@@ -38,6 +38,9 @@ interface Message {
   input_tokens?: number;
   output_tokens?: number;
   rag_docs?: number;
+  gemini_reply?: string;
+  gemini_model_used?: string;
+  gemini_error?: string;
 }
 
 interface Conversation {
@@ -106,6 +109,14 @@ export default function ChatScreen() {
   useEffect(() => {
     loadConversations();
   }, [loadConversations]);
+
+  const saveConversations = useCallback(async (convs: Conversation[]) => {
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(convs));
+    } catch {
+      Alert.alert('Hata', 'Sohbet kaydedilemedi');
+    }
+  }, []);
 
   const saveCurrentChat = useCallback(async () => {
     if (messages.length === 0) {
@@ -249,18 +260,44 @@ export default function ChatScreen() {
         const res = await fetch(`${API_BASE_URL}/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: question }),
+          body: JSON.stringify({ message: question, compare_with_gemini: true }),
         });
-        const data = await res.json();
-        addMsg('bot', data.reply ?? 'Bir hata olustu.', {
-          intent: data.intent,
-          source: data.source,
-          input_tokens: data.input_tokens,
-          output_tokens: data.output_tokens,
-          rag_docs: data.rag_docs,
+        let data: Record<string, unknown> = {};
+        try {
+          data = (await res.json()) as Record<string, unknown>;
+        } catch {
+          addMsg(
+            'bot',
+            `Sunucu yaniti JSON degil (HTTP ${res.status}).\nAdres: ${API_BASE_URL}\nconstants/api.ts > LOCAL_IP guncel mi?`,
+          );
+          return;
+        }
+        if (!res.ok) {
+          const detail = data.detail ?? data.message ?? data.error ?? JSON.stringify(data);
+          addMsg(
+            'bot',
+            `Sunucu hatasi HTTP ${res.status}.\n${String(detail)}\n\nIstek adresi: ${API_BASE_URL}`,
+          );
+          return;
+        }
+        addMsg('bot', (data.reply as string) ?? 'Bir hata olustu.', {
+          intent: data.intent as string | undefined,
+          source: data.source as string | undefined,
+          input_tokens: data.input_tokens as number | undefined,
+          output_tokens: data.output_tokens as number | undefined,
+          rag_docs: data.rag_docs as number | undefined,
+          gemini_reply: data.gemini_reply as string | undefined,
+          gemini_model_used: data.gemini_model_used as string | undefined,
+          gemini_error: data.gemini_error as string | undefined,
         });
-      } catch {
-        addMsg('bot', 'Sunucuya baglanamadim. Backend calisiyor mu?');
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        addMsg(
+          'bot',
+          `Baglanti basarisiz: ${msg}\n\nHedef: ${API_BASE_URL}\n` +
+            `IP degistirdiyseniz constants/api.ts icindeki LOCAL_IP ile bilgisayarinizin (ipconfig) IPv4 adresi birebir ayni olmali. ` +
+            `Backend: uvicorn 0.0.0.0:8000 ile calismali.`,
+        );
       } finally {
         setLoading(false);
       }
@@ -297,7 +334,10 @@ export default function ChatScreen() {
         const infoRes = await fetch(`${API_BASE_URL}/chat`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: `${dessertName} hakkında bilgi ver` }),
+          body: JSON.stringify({
+            message: `${dessertName} hakkında bilgi ver`,
+            compare_with_gemini: true,
+          }),
         });
         const infoData = await infoRes.json();
 
@@ -307,7 +347,16 @@ export default function ChatScreen() {
             `${infoData.reply ?? ''}\n\n` +
             `Bu tatli hakkinda sormak istedigin bir sey var mi? ` +
             `Ornegin kalorisi, diyet uygunlugu veya besin degerleri gibi.`,
-          { intent: 'foto_analiz' },
+          {
+            intent: 'foto_analiz',
+            source: infoData.source,
+            input_tokens: infoData.input_tokens,
+            output_tokens: infoData.output_tokens,
+            rag_docs: infoData.rag_docs,
+            gemini_reply: infoData.gemini_reply,
+            gemini_model_used: infoData.gemini_model_used,
+            gemini_error: infoData.gemini_error,
+          },
         );
       } catch {
         addMsg('bot', 'Fotograf analiz edilirken hata olustu. Sunucu baglantisini kontrol et.');
@@ -391,10 +440,23 @@ export default function ChatScreen() {
       const showMeta = !isUser && item.source;
       const isLLM = item.source === 'rag_llm';
       const isScraper = item.source === 'scraper' || item.source === 'rag_scraper';
+      const hasGeminiPanel =
+        !isUser &&
+        Boolean(
+          (item.gemini_reply && item.gemini_reply.length > 0) ||
+            (item.gemini_error && item.gemini_error.length > 0),
+        );
+
+      const copyFullCompare = () => {
+        const parts = [item.text];
+        if (item.gemini_reply) parts.push(`--- Gemini ---\n${item.gemini_reply}`);
+        if (item.gemini_error) parts.push(`--- Gemini (hata) ---\n${item.gemini_error}`);
+        copyMessage(parts.join('\n\n'));
+      };
 
       return (
         <Pressable
-          onLongPress={() => copyMessage(item.text)}
+          onLongPress={() => copyFullCompare()}
           delayLongPress={400}
           style={[styles.bubble, isUser ? styles.userBubble : styles.botBubble]}
         >
@@ -402,7 +464,29 @@ export default function ChatScreen() {
           {item.imageUri && (
             <Image source={{ uri: item.imageUri }} style={styles.chatImage} resizeMode="cover" />
           )}
-          <Text style={[styles.messageText, isUser && styles.userText]}>{item.text}</Text>
+          {hasGeminiPanel ? (
+            <View style={styles.compareWrap}>
+              <View style={[styles.compareCard, styles.compareCardRag]}>
+                <Text style={styles.compareCardTitle}>Yerel (RAG + mT5 / sablon)</Text>
+                <Text style={styles.messageText}>{item.text}</Text>
+              </View>
+              <View style={[styles.compareCard, styles.compareCardGemini]}>
+                <Text style={styles.compareCardTitle}>
+                  Gemini
+                  {item.gemini_model_used ? ` · ${item.gemini_model_used}` : ''}
+                </Text>
+                {item.gemini_reply ? (
+                  <Text style={styles.messageText}>{item.gemini_reply}</Text>
+                ) : (
+                  <Text style={styles.compareGeminiError}>
+                    {item.gemini_error ?? 'Yanit alinamadi.'}
+                  </Text>
+                )}
+              </View>
+            </View>
+          ) : (
+            <Text style={[styles.messageText, isUser && styles.userText]}>{item.text}</Text>
+          )}
 
           {showMeta && (
             <View style={styles.metaRow}>
@@ -778,6 +862,30 @@ const styles = StyleSheet.create({
   metaBadgeScraperText: { color: '#d97706' },
   metaBadgeDBText: { color: '#6b7280' },
   metaTokens: { fontSize: 10, color: '#9ca3af' },
+
+  compareWrap: { marginTop: 2, gap: 10 },
+  compareCard: {
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderWidth: 1,
+  },
+  compareCardRag: {
+    backgroundColor: '#f0fdf4',
+    borderColor: '#bbf7d0',
+  },
+  compareCardGemini: {
+    backgroundColor: '#faf5ff',
+    borderColor: '#e9d5ff',
+  },
+  compareCardTitle: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 6,
+    letterSpacing: 0.2,
+  },
+  compareGeminiError: { fontSize: 14, lineHeight: 20, color: '#b45309' },
 
   // Loading
   loadingRow: {

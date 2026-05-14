@@ -54,3 +54,21 @@ app-example
 # generated native folders
 /ios
 /android
+
+# docx extract / temp (rapor scripti)
+scripts/_docx_extract/
+scripts/_rapor.zip
+scripts/temp.zip
+
+# Proje sonuç raporu (yerel; GitHub'a eklenmez)
+/Proje Sonuç Raporu.docx
+/Proje Sonuç Raporu.docx.sablon_yedek
+/scripts/Proje Sonuç Raporu.docx
+/scripts/Proje Sonuç Raporu.docx.sablon_yedek
+
+# Yerel rapor doldurma (GitHub'a eklenmez)
+/scripts/fill_proje_sonuc_raporu.py
+scripts/_rapor_verify.txt
+
+# mT5 agirliklari (cok buyuk; LFS veya harici dagitim)
+scripts/yeni/model.safetensors

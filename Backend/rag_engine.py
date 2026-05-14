@@ -1,9 +1,8 @@
 """
-RAG Engine – ChromaDB + Sentence-Transformers ile semantik arama motoru.
+RAG Engine – ChromaDB tabanli tek yemek eslestirme motoru.
 
-Her yemek, tüm alanlarını birleştiren zengin metin dokümanı olarak ChromaDB'ye
-indekslenir. Serbest dil sorguları (ör: "şeker hastaları ne yemeli",
-"hafif akşam yemeği öner") en yakın N yemeği döndürür.
+Amac: serbest metin sorgusundan tek bir yemek eslestirmek ve
+mT5'e verilecek minimal structured satir uretmek.
 """
 
 import json
@@ -19,10 +18,39 @@ CHROMA_DIR = Path(__file__).parent / "chroma_db"
 
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 COLLECTION_NAME = "turk_yemekleri"
+RAG_TOP_K = 1
+
+
+def _safe_number(value, default: float = 0.0) -> float:
+    if value is None or value == "":
+        return default
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def format_retrieval_line(item: dict) -> str:
+    """mT5'e verilecek tek satirlik minimal structured veri."""
+    name = (item.get("display_name") or "").strip()
+    calories = int(_safe_number(item.get("calories_per_100g"), 0))
+    protein = _safe_number(item.get("protein_g"), 0)
+    fat = _safe_number(item.get("fat_g"), 0)
+    carb = _safe_number(item.get("carb_g"), 0)
+    if protein.is_integer():
+        protein = int(protein)
+    if fat.is_integer():
+        fat = int(fat)
+    if carb.is_integer():
+        carb = int(carb)
+    return (
+        f"dish_name: {name} | calories: {calories} | protein: {protein} | "
+        f"fat: {fat} | carb: {carb}"
+    )
 
 
 def _build_document(item: dict) -> str:
-    """Bir yemek kaydından ChromaDB'ye indekslenecek zengin metin dokümanı oluşturur."""
+    """ChromaDB indeksleme dokumani (mT5'e dogrudan verilmez)."""
     allergens = item.get("allergens", "")
     if isinstance(allergens, list):
         allergens = ", ".join(allergens)
@@ -31,16 +59,16 @@ def _build_document(item: dict) -> str:
         f"{item['display_name']}.",
         f"{item.get('category', '')} kategorisinde.",
         f"{item.get('calories_per_100g', '')} kcal/100g.",
-        f"{item.get('protein_g', '')}g protein, {item.get('fat_g', '')}g yağ, "
+        f"{item.get('protein_g', '')}g protein, {item.get('fat_g', '')}g yag, "
         f"{item.get('carb_g', '')}g karbonhidrat, {item.get('fiber_g', '')}g lif.",
-        f"Diyet uygunluğu: {item.get('diet_suitability', '')}",
-        f"Sağlık notu: {item.get('health_tips', '')}",
+        f"Diyet uygunlugu: {item.get('diet_suitability', '')}",
+        f"Saglik notu: {item.get('health_tips', '')}",
     ]
     if allergens:
         parts.append(f"Alerjen: {allergens}.")
     region = item.get("region", "")
     if region:
-        parts.append(f"Bölge: {region}.")
+        parts.append(f"Bolge: {region}.")
 
     return " ".join(parts)
 
@@ -74,9 +102,15 @@ class RAGEngine:
             self._dish_map[item["id"]] = item
 
     def _ensure_indexed(self):
-        """Koleksiyonda yemek sayısı eşleşmiyorsa yeniden indeksle."""
+        """Koleksiyonda yemek sayisi veya metadata uyumsuzsa yeniden indeksle."""
         existing = self._collection.count()
-        if existing >= len(self._dish_map):
+        needs_reindex = existing < len(self._dish_map)
+        if not needs_reindex and existing:
+            probe = self._collection.get(limit=1, include=["metadatas"])
+            sample_meta = (probe.get("metadatas") or [None])[0]
+            needs_reindex = not isinstance(sample_meta, dict) or "food_name" not in sample_meta
+
+        if not needs_reindex:
             print(f"[RAG] ChromaDB'de {existing} dokuman mevcut, yeniden indeksleme gereksiz.")
             return
 
@@ -91,6 +125,7 @@ class RAGEngine:
             ids.append(dish_id)
             documents.append(doc)
             metadatas.append({
+                "food_name": item["display_name"],
                 "display_name": item["display_name"],
                 "category": item.get("category", ""),
                 "calories_per_100g": item.get("calories_per_100g", 0),
@@ -108,19 +143,40 @@ class RAGEngine:
         )
         print(f"[RAG] Indeksleme tamamlandi: {len(ids)} dokuman.")
 
-    def query(self, question: str, n_results: int = 5) -> List[dict]:
-        """
-        Soruya semantik olarak en yakın N yemeği döndürür.
+    def _enrich_hit(self, hit: dict, *, match_type: str) -> dict:
+        item = self._dish_map.get(hit["id"], {})
+        if item:
+            hit["structured_line"] = format_retrieval_line(item)
+        else:
+            hit["structured_line"] = format_retrieval_line({
+                "display_name": hit.get("display_name", ""),
+                "calories_per_100g": 0,
+                "protein_g": 0,
+                "fat_g": 0,
+                "carb_g": 0,
+            })
+        hit["match_type"] = match_type
+        return hit
 
-        Her sonuç: {"id", "display_name", "category", "distance", "document"}
-        """
+    def query(
+        self,
+        question: str,
+        n_results: int = RAG_TOP_K,
+        *,
+        food_name: Optional[str] = None,
+    ) -> List[dict]:
+        """Semantik arama; varsayilan top_k=1."""
         q_embedding = self.embedder.encode([question]).tolist()
+        query_kwargs = {
+            "query_embeddings": q_embedding,
+            "n_results": min(max(n_results, 1), len(self._dish_map)),
+            "include": ["documents", "metadatas", "distances"],
+        }
+        if food_name:
+            query_kwargs["where"] = {"food_name": food_name}
+            query_kwargs["n_results"] = 1
 
-        results = self._collection.query(
-            query_embeddings=q_embedding,
-            n_results=min(n_results, len(self._dish_map)),
-            include=["documents", "metadatas", "distances"],
-        )
+        results = self._collection.query(**query_kwargs)
 
         hits: List[dict] = []
         if not results["ids"] or not results["ids"][0]:
@@ -138,18 +194,18 @@ class RAGEngine:
 
         return hits
 
-    def get_context_text(self, question: str, n_results: int = 3) -> str:
-        """Sorguya en yakın yemeklerin bilgilerini mT5'e verilecek bağlam metni olarak döndürür."""
-        hits = self.query(question, n_results=n_results)
-        if not hits:
-            return ""
+    def match_food(self, question: str, food_name: Optional[str] = None) -> Optional[dict]:
+        """Once exact match, bulunamazsa tek sonuclu semantic fallback."""
+        if food_name:
+            exact_hits = self.query(question, food_name=food_name)
+            if exact_hits:
+                return self._enrich_hit(exact_hits[0], match_type="exact")
 
-        context_parts = []
-        for hit in hits:
-            context_parts.append(hit["document"])
-
-        return " | ".join(context_parts)
+        semantic_hits = self.query(question, n_results=RAG_TOP_K)
+        if not semantic_hits:
+            return None
+        return self._enrich_hit(semantic_hits[0], match_type="semantic")
 
     def get_dish_data(self, dish_id: str) -> Optional[dict]:
-        """dish_id ile ham yemek verisini döndürür."""
+        """dish_id ile ham yemek verisini dondurur."""
         return self._dish_map.get(dish_id)
